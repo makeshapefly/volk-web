@@ -1,0 +1,24 @@
+<!-- Error Page -->
+<div class="error-page d-flex align-items-center justify-content-center">
+	<div class="container">
+		<div class="row align-items-center">
+			<div class="col-xl-5 col-md-6 ms-auto order-md-last">
+				<div class="error">Access Denied</div>
+				<h2>Validate Email</h2>
+				<p class="text-md">
+					You must validate your email before you can log in.
+				</p>
+				<a
+					href="/"
+					class="btn-one w-100 d-flex align-items-center justify-content-between mt-30"
+				>
+					<span>GO BACK</span>
+					<img src="/assets/images/icon/icon_61.svg" alt="" />
+				</a>
+			</div>
+			<div class="col-md-6 order-md-first">
+				<img src="/assets/images/assets/404.svg" alt="" class="sm-mt-60" />
+			</div>
+		</div>
+	</div>
+</div>

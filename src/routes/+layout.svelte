@@ -1,15 +1,15 @@
 <script>
-	import '$lib/fonts/gordita/stylesheet.css';
-	import 'bootstrap/dist/css/bootstrap.min.css';
-	import '$lib/fonts/bootstrap-icons-1.10.2/font.css';
-	import '$lib/css/style.css';
-	import '$lib/css/responsive.css';
+	import "$lib/fonts/gordita/stylesheet.css";
+	import "bootstrap/dist/css/bootstrap.min.css";
+	import "$lib/fonts/bootstrap-icons-1.10.2/font.css";
+	import "$lib/css/style.css";
+	import "$lib/css/responsive.css";
+	import { onMount } from "svelte";
+	import { getToken, initializeAuth } from "$lib/stores/auth";
+	import { isLoggedIn } from "$lib/stores/auth";
+	import { get } from "svelte/store";
+	import { goto } from "$app/navigation";
 	import { browser } from '$app/environment';
-	import { onMount } from 'svelte';
-	import { getToken, initializeAuth } from '$lib/stores/auth';
-	import { isLoggedIn } from '$lib/stores/auth';
-	import { get } from 'svelte/store';
-	import { goto } from '$app/navigation';
 
 	onMount(async () => {
 		if (browser) {
@@ -24,13 +24,29 @@
 		await initializeAuth();
 
 		const loggedIn = get(isLoggedIn);
-		console.log('isLoggedIn2:', loggedIn);
+		console.log("isLoggedIn2:", loggedIn);
+
+		const url = new URL(window.location.href);
+		console.log(url);
+
+		// Get all search params
+		const params = url.searchParams;
+
+		// Example: get a specific param
+		const error = params.get("error");
+		console.log(error);
+		const code = params.get("code");
+
 		if (loggedIn) {
-			const token = await getToken();
-			console.log(token)
-			goto('/dashboard/employer-dashboard-index')
+			//const token = await getToken();
+			goto("/dashboard/employer-dashboard-index");
 		} else {
-			goto('/')
+			if (error === "access_denied") {
+				goto("/access-denied");
+			} else {
+				goto("/");
+				//goto('/job-grid-v2')
+			}
 		}
 	});
 </script>

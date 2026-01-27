@@ -79,7 +79,9 @@ export async function logout() {
 }
 
 export async function getToken(): Promise<string | null> {
+    console.log("caling get token")
     const client = get(auth0Client);
+    console.log(client)
     if (!client) return null;
 
     try {
@@ -91,6 +93,7 @@ export async function getToken(): Promise<string | null> {
                 }
             }
         );
+        console.log(token)
         return token;
     } catch (err: any) {
         console.log(err)

@@ -1,5 +1,14 @@
-<script>
-	import { onMount } from 'svelte';
+<script lang="ts">
+	import {
+		superForm,
+		type Infer,
+		type SuperValidated,
+	} from "sveltekit-superforms/client";
+	import { schema } from "../../../routes/schema";
+	import Model1 from "../Model/Model1.svelte";
+	import Modal from "../Modal.svelte";
+	import { onMount } from "svelte";
+
 	onMount(async () => {
 		await import('bootstrap-validator/js/validator.js?client');
 		if (window.$?.fn?.validator) {
@@ -44,69 +53,114 @@
 			});
 		}
 	});
+
+	let { data }: { data: SuperValidated<Infer<schema>> } = $props();
+	let showModal = $state(false);
+	let name = $state("")
+	let email = $state("")
+
+	function openModal() {
+		showModal = true;
+	}
+
+	function closeModal() {
+		showModal = false;
+	}
+
+	const { form, errors, enhance } = superForm(data, {
+		dataType: "json",
+		//validators: zod(schema),
+		onResult({ result }) {
+			console.log(result);
+			name = result.data.form.data.name
+			email = result.data.form.data.email
+			openModal()
+		},
+	});
 </script>
 
 <section class="contact-us-section pt-100 lg-pt-80">
 	<div class="container">
 		<div class="border-bottom pb-150 lg-pb-80">
 			<div class="title-one text-center mb-70 lg-mb-40">
-				<h2>Get in touch</h2>
+				<h2>Get Started</h2>
 			</div>
 			<div class="row">
 				<div class="col-xl-9 m-auto">
 					<div class="form-style-one mt-85 lg-mt-50 wow fadeInUp">
-						<form id="contact-form" data-toggle="validator">
+						<form
+							class="authentication-form"
+							method="POST"
+							action="?/getStarted"
+							use:enhance
+						>
 							<div class="messages"></div>
 							<div class="row controls">
 								<div class="col-sm-6">
-									<div class="input-group-meta form-group mb-30">
+									<div
+										class="input-group-meta form-group mb-30"
+									>
 										<label for="">Name*</label>
 										<input
 											type="text"
 											placeholder="Your Name*"
 											name="name"
-											required="required"
+											bind:value={$form.name}
 											data-error="Name is required."
 										/>
-										<div class="help-block with-errors"></div>
+										<div
+											class="help-block with-errors"
+										></div>
 									</div>
 								</div>
 								<div class="col-sm-6">
-									<div class="input-group-meta form-group mb-30">
+									<div
+										class="input-group-meta form-group mb-30"
+									>
 										<label for="">Email*</label>
 										<input
 											type="email"
 											placeholder="Email Address*"
 											name="email"
-											required="required"
+											bind:value={$form.email}
 											data-error="Valid email is required."
 										/>
-										<div class="help-block with-errors"></div>
+										<div
+											class="help-block with-errors"
+										></div>
 									</div>
 								</div>
 								<div class="col-12">
-									<div class="input-group-meta form-group mb-35">
-										<label for="">Subject (optional)</label>
+									<div
+										class="input-group-meta form-group mb-35"
+									>
+										<label for="">Organisation</label>
 										<input
 											type="text"
-											placeholder="Write about the subject here.."
-											name="subject"
+											placeholder="Your organisation"
+											bind:value={$form.organisation}
+											name="organisation"
 										/>
 									</div>
 								</div>
 								<div class="col-12">
-									<div class="input-group-meta form-group mb-35">
-										<textarea
-											placeholder="Your message*"
-											name="message"
-											required="required"
-											data-error="Please,leave us a message."
-										></textarea>
-										<div class="help-block with-errors"></div>
+									<div
+										class="input-group-meta form-group mb-35"
+									>
+										<label for="">Password</label>
+										<input
+											type="password"
+											placeholder="Enter an initial password"
+											bind:value={$form.password}
+											name="password"
+										/>
 									</div>
 								</div>
 								<div class="col-12">
-									<button class="btn-eleven fw-500 tran3s d-block">Send Message</button>
+									<button
+										class="btn-eleven fw-500 tran3s d-block"
+										type="submit">Create</button
+									>
 								</div>
 							</div>
 						</form>
@@ -117,3 +171,7 @@
 		</div>
 	</div>
 </section>
+
+<Modal bind:open={showModal}>
+	<Model1 name={ name } email = { email }/>
+</Modal>

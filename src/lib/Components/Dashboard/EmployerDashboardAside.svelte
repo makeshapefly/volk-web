@@ -2,6 +2,7 @@
 	import LogoutButton from "../Buttons/LogoutButton.svelte";
 
 	export let activeMenu = '';
+	export let userAndOrg;
 </script>
 
 <!-- 
@@ -36,7 +37,7 @@
 					data-bs-auto-close="outside"
 					aria-expanded="false"
 				>
-					Zubayer Hasan
+					{userAndOrg.name}
 				</button>
 				<ul class="dropdown-menu" aria-labelledby="profile-dropdown">
 					<li>

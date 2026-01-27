@@ -2694,6 +2694,7 @@ iframe {
 }
 
 .hero-banner-three {
+  background: #244034;
   z-index: 5;
 }
 .hero-banner-three .slogan {
@@ -2702,7 +2703,7 @@ iframe {
 .hero-banner-three h1 {
   font-weight: 700;
   letter-spacing: -1px;
-  color: #005025;
+  color: #FFF;
 }
 .hero-banner-three .partner-title {
   font-family: "EB Garamond", serif;

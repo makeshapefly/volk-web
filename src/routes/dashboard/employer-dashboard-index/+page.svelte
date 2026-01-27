@@ -1,17 +1,34 @@
-<script>
-	import { niceSelect } from '$lib/js/custom.js';
-	import LazyImageLoader from '$lib/LazyImageLoader.svelte';
-	import Preloader from '$lib/Preloader.svelte';
-	import { onMount } from 'svelte';
-	import BackToTop from '../../../lib/BackToTop.svelte';
-	import DashboardHeader from '../../../lib/Components/Dashboard/DashboardHeader.svelte';
-	import EmployerDashboardAside from '../../../lib/Components/Dashboard/EmployerDashboardAside.svelte';
-	import DeleteModel from '../../../lib/Components/Model/DeleteModel.svelte';
+<script lang="ts">
+	import { niceSelect } from "$lib/js/custom.js";
+	import LazyImageLoader from "$lib/LazyImageLoader.svelte";
+	import Preloader from "$lib/Preloader.svelte";
+	import { onMount } from "svelte";
+	import BackToTop from "../../../lib/BackToTop.svelte";
+	import DashboardHeader from "../../../lib/Components/Dashboard/DashboardHeader.svelte";
+	import EmployerDashboardAside from "../../../lib/Components/Dashboard/EmployerDashboardAside.svelte";
+	import DeleteModel from "../../../lib/Components/Model/DeleteModel.svelte";
+	import { getToken } from "$lib/stores/auth";
+	import axios from "axios";
 
 	// Props
 	let isPreloading = true;
-	onMount(() => {
+	let userAndOrg = {}
+
+
+	onMount(async () => {
 		niceSelect();
+		const token = await getToken();
+		console.log(token);
+		const response = await axios.get(
+			"http://localhost:3000/organisation/user",
+			{
+				headers: {
+					Authorization: `Bearer ${token}`,
+				},
+			},
+		);
+		console.log(response.data)
+		userAndOrg = response.data
 	});
 </script>
 
@@ -19,7 +36,7 @@
 	<Preloader bind:isPreloading />
 	{#if !isPreloading}
 		<LazyImageLoader />
-		<EmployerDashboardAside activeMenu={'Dashboard'} />
+		<EmployerDashboardAside activeMenu={"Dashboard"} userAndOrg={userAndOrg}/>
 		<div class="dashboard-body">
 			<div class="position-relative">
 				<DashboardHeader />
@@ -27,8 +44,12 @@
 				<h2 class="main-title">Dashboard</h2>
 				<div class="row">
 					<div class="col-lg-3 col-6">
-						<div class="dash-card-one bg-white border-30 position-relative mb-15">
-							<div class="d-sm-flex align-items-center justify-content-between">
+						<div
+							class="dash-card-one bg-white border-30 position-relative mb-15"
+						>
+							<div
+								class="d-sm-flex align-items-center justify-content-between"
+							>
 								<div
 									class="icon rounded-circle d-flex align-items-center justify-content-center order-sm-1"
 								>
@@ -48,8 +69,12 @@
 						<!-- /.dash-card-one -->
 					</div>
 					<div class="col-lg-3 col-6">
-						<div class="dash-card-one bg-white border-30 position-relative mb-15">
-							<div class="d-sm-flex align-items-center justify-content-between">
+						<div
+							class="dash-card-one bg-white border-30 position-relative mb-15"
+						>
+							<div
+								class="d-sm-flex align-items-center justify-content-between"
+							>
 								<div
 									class="icon rounded-circle d-flex align-items-center justify-content-center order-sm-1"
 								>
@@ -69,8 +94,12 @@
 						<!-- /.dash-card-one -->
 					</div>
 					<div class="col-lg-3 col-6">
-						<div class="dash-card-one bg-white border-30 position-relative mb-15">
-							<div class="d-sm-flex align-items-center justify-content-between">
+						<div
+							class="dash-card-one bg-white border-30 position-relative mb-15"
+						>
+							<div
+								class="d-sm-flex align-items-center justify-content-between"
+							>
 								<div
 									class="icon rounded-circle d-flex align-items-center justify-content-center order-sm-1"
 								>
@@ -90,8 +119,12 @@
 						<!-- /.dash-card-one -->
 					</div>
 					<div class="col-lg-3 col-6">
-						<div class="dash-card-one bg-white border-30 position-relative mb-15">
-							<div class="d-sm-flex align-items-center justify-content-between">
+						<div
+							class="dash-card-one bg-white border-30 position-relative mb-15"
+						>
+							<div
+								class="d-sm-flex align-items-center justify-content-between"
+							>
 								<div
 									class="icon rounded-circle d-flex align-items-center justify-content-center order-sm-1"
 								>
@@ -114,13 +147,17 @@
 
 				<div class="row d-flex pt-50 lg-pt-10">
 					<div class="col-xl-7 col-lg-6 d-flex flex-column">
-						<div class="user-activity-chart bg-white border-20 mt-30 h-100">
+						<div
+							class="user-activity-chart bg-white border-20 mt-30 h-100"
+						>
 							<h4 class="dash-title-two">Job Views</h4>
 							<div class="d-sm-flex align-items-center job-list">
 								<div class="fw-500 pe-3">Jobs:</div>
 								<div class="flex-fill xs-mt-10">
 									<select class="nice-select">
-										<option>Web & Mobile Prototype designer....</option>
+										<option
+											>Web & Mobile Prototype designer....</option
+										>
 										<option>Document Writer</option>
 										<option>Outbound Call Service</option>
 										<option>Product Designer</option>
@@ -138,10 +175,14 @@
 						</div>
 					</div>
 					<div class="col-xl-5 col-lg-6 d-flex">
-						<div class="recent-job-tab bg-white border-20 mt-30 w-100">
+						<div
+							class="recent-job-tab bg-white border-20 mt-30 w-100"
+						>
 							<h4 class="dash-title-two">Posted Job</h4>
 							<div class="wrapper">
-								<div class="job-item-list d-flex align-items-center">
+								<div
+									class="job-item-list d-flex align-items-center"
+								>
 									<div>
 										<img
 											src="/assets/images/lazy.svg"
@@ -151,8 +192,15 @@
 										/>
 									</div>
 									<div class="job-title">
-										<h6 class="mb-5"><a href="#!">Web & Mobile Prototype</a></h6>
-										<div class="meta"><span>Fulltime</span> . <span>Spain</span></div>
+										<h6 class="mb-5">
+											<a href="#!"
+												>Web & Mobile Prototype</a
+											>
+										</h6>
+										<div class="meta">
+											<span>Fulltime</span> .
+											<span>Spain</span>
+										</div>
 									</div>
 									<div class="job-action">
 										<button
@@ -164,14 +212,31 @@
 											<span></span>
 										</button>
 										<ul class="dropdown-menu">
-											<li><a class="dropdown-item" href="#!">View Job</a></li>
-											<li><a class="dropdown-item" href="#!">Archive</a></li>
-											<li><a class="dropdown-item" href="#!">Delete</a></li>
+											<li>
+												<a
+													class="dropdown-item"
+													href="#!">View Job</a
+												>
+											</li>
+											<li>
+												<a
+													class="dropdown-item"
+													href="#!">Archive</a
+												>
+											</li>
+											<li>
+												<a
+													class="dropdown-item"
+													href="#!">Delete</a
+												>
+											</li>
 										</ul>
 									</div>
 								</div>
 								<!-- /.job-item-list -->
-								<div class="job-item-list d-flex align-items-center">
+								<div
+									class="job-item-list d-flex align-items-center"
+								>
 									<div>
 										<img
 											src="/assets/images/lazy.svg"
@@ -181,8 +246,13 @@
 										/>
 									</div>
 									<div class="job-title">
-										<h6 class="mb-5"><a href="#!">Document Writer</a></h6>
-										<div class="meta"><span>Part-time</span> . <span>Italy</span></div>
+										<h6 class="mb-5">
+											<a href="#!">Document Writer</a>
+										</h6>
+										<div class="meta">
+											<span>Part-time</span> .
+											<span>Italy</span>
+										</div>
 									</div>
 									<div class="job-action">
 										<button
@@ -194,14 +264,31 @@
 											<span></span>
 										</button>
 										<ul class="dropdown-menu">
-											<li><a class="dropdown-item" href="#!">View Job</a></li>
-											<li><a class="dropdown-item" href="#!">Archive</a></li>
-											<li><a class="dropdown-item" href="#!">Delete</a></li>
+											<li>
+												<a
+													class="dropdown-item"
+													href="#!">View Job</a
+												>
+											</li>
+											<li>
+												<a
+													class="dropdown-item"
+													href="#!">Archive</a
+												>
+											</li>
+											<li>
+												<a
+													class="dropdown-item"
+													href="#!">Delete</a
+												>
+											</li>
 										</ul>
 									</div>
 								</div>
 								<!-- /.job-item-list -->
-								<div class="job-item-list d-flex align-items-center">
+								<div
+									class="job-item-list d-flex align-items-center"
+								>
 									<div>
 										<img
 											src="/assets/images/lazy.svg"
@@ -211,8 +298,15 @@
 										/>
 									</div>
 									<div class="job-title">
-										<h6 class="mb-5"><a href="#!">Outbound Call Service</a></h6>
-										<div class="meta"><span>Fulltime</span> . <span>USA</span></div>
+										<h6 class="mb-5">
+											<a href="#!"
+												>Outbound Call Service</a
+											>
+										</h6>
+										<div class="meta">
+											<span>Fulltime</span> .
+											<span>USA</span>
+										</div>
 									</div>
 									<div class="job-action">
 										<button
@@ -224,14 +318,31 @@
 											<span></span>
 										</button>
 										<ul class="dropdown-menu">
-											<li><a class="dropdown-item" href="#!">View Job</a></li>
-											<li><a class="dropdown-item" href="#!">Archive</a></li>
-											<li><a class="dropdown-item" href="#!">Delete</a></li>
+											<li>
+												<a
+													class="dropdown-item"
+													href="#!">View Job</a
+												>
+											</li>
+											<li>
+												<a
+													class="dropdown-item"
+													href="#!">Archive</a
+												>
+											</li>
+											<li>
+												<a
+													class="dropdown-item"
+													href="#!">Delete</a
+												>
+											</li>
 										</ul>
 									</div>
 								</div>
 								<!-- /.job-item-list -->
-								<div class="job-item-list d-flex align-items-center">
+								<div
+									class="job-item-list d-flex align-items-center"
+								>
 									<div>
 										<img
 											src="/assets/images/lazy.svg"
@@ -241,8 +352,13 @@
 										/>
 									</div>
 									<div class="job-title">
-										<h6 class="mb-5"><a href="#!">Product Designer</a></h6>
-										<div class="meta"><span>Part-time</span> . <span>Dubai</span></div>
+										<h6 class="mb-5">
+											<a href="#!">Product Designer</a>
+										</h6>
+										<div class="meta">
+											<span>Part-time</span> .
+											<span>Dubai</span>
+										</div>
 									</div>
 									<div class="job-action">
 										<button
@@ -254,14 +370,31 @@
 											<span></span>
 										</button>
 										<ul class="dropdown-menu">
-											<li><a class="dropdown-item" href="#!">View Job</a></li>
-											<li><a class="dropdown-item" href="#!">Archive</a></li>
-											<li><a class="dropdown-item" href="#!">Delete</a></li>
+											<li>
+												<a
+													class="dropdown-item"
+													href="#!">View Job</a
+												>
+											</li>
+											<li>
+												<a
+													class="dropdown-item"
+													href="#!">Archive</a
+												>
+											</li>
+											<li>
+												<a
+													class="dropdown-item"
+													href="#!">Delete</a
+												>
+											</li>
 										</ul>
 									</div>
 								</div>
 								<!-- /.job-item-list -->
-								<div class="job-item-list d-flex align-items-center">
+								<div
+									class="job-item-list d-flex align-items-center"
+								>
 									<div>
 										<img
 											src="/assets/images/lazy.svg"
@@ -271,8 +404,14 @@
 										/>
 									</div>
 									<div class="job-title">
-										<h6 class="mb-5"><a href="#!">Marketing Specialist</a></h6>
-										<div class="meta"><span>Part-time</span> . <span>UK</span></div>
+										<h6 class="mb-5">
+											<a href="#!">Marketing Specialist</a
+											>
+										</h6>
+										<div class="meta">
+											<span>Part-time</span> .
+											<span>UK</span>
+										</div>
 									</div>
 									<div class="job-action">
 										<button
@@ -284,9 +423,24 @@
 											<span></span>
 										</button>
 										<ul class="dropdown-menu">
-											<li><a class="dropdown-item" href="#!">View Job</a></li>
-											<li><a class="dropdown-item" href="#!">Archive</a></li>
-											<li><a class="dropdown-item" href="#!">Delete</a></li>
+											<li>
+												<a
+													class="dropdown-item"
+													href="#!">View Job</a
+												>
+											</li>
+											<li>
+												<a
+													class="dropdown-item"
+													href="#!">Archive</a
+												>
+											</li>
+											<li>
+												<a
+													class="dropdown-item"
+													href="#!">Delete</a
+												>
+											</li>
 										</ul>
 									</div>
 								</div>
