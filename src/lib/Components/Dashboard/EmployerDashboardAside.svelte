@@ -1,8 +1,12 @@
-<script>
+<script lang="ts">
 	import LogoutButton from "../Buttons/LogoutButton.svelte";
 
-	export let activeMenu = '';
-	export let userAndOrg;
+	interface Props {
+		activeMenu?: string;
+		userAndOrg: any;
+	}
+
+	let { activeMenu = '', userAndOrg }: Props = $props();
 </script>
 
 <!-- 

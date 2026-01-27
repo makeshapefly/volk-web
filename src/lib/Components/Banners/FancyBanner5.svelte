@@ -1,12 +1,17 @@
-<script>
+<script lang="ts">
 	import { useAnimation } from '$lib/js/animations.js';
 	import { onMount } from 'svelte';
 
-	export let addSectionClasses = 'mt-160 xl-mt-130 lg-mt-100 md-mt-80';
+	interface Props {
+		addSectionClasses?: string;
+		container?: import('svelte').Snippet;
+	}
+
+	let { addSectionClasses = 'mt-160 xl-mt-130 lg-mt-100 md-mt-80', container }: Props = $props();
 </script>
 
 <section class="fancy-banner-five {addSectionClasses}">
-	<slot name="container">
+	{#if container}{@render container()}{:else}
 		<div class="container">
 			<div class="bg-wrapper position-relative">
 				<div class="row">
@@ -52,5 +57,5 @@
 				/>
 			</div>
 		</div>
-	</slot>
+	{/if}
 </section>

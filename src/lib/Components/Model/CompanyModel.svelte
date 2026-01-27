@@ -1,5 +1,5 @@
 <script>
-	let radius = 50;
+	let radius = $state(50);
 
 	function updateRadius(event) {
 		radius = event.target.value;
@@ -92,7 +92,7 @@
 											<div id="rangeValue">{radius}</div>
 											<span>&nbsp;miles</span>
 										</div>
-										<input type="range" id="locationRange" value={radius} on:input={updateRadius} />
+										<input type="range" id="locationRange" value={radius} oninput={updateRadius} />
 									</div>
 								</div>
 								<!-- /.filter-block -->

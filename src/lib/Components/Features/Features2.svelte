@@ -1,12 +1,16 @@
-<script>
+<script lang="ts">
 	import { useAnimation } from '$lib/js/animations.js';
 
-	export let addSectionClasses =
-		'position-relative pt-180 xl-pt-150 lg-pt-100 pb-180 xl-pb-150 lg-pb-120';
+	interface Props {
+		addSectionClasses?: string;
+		container?: import('svelte').Snippet;
+	}
+
+	let { addSectionClasses = 'position-relative pt-180 xl-pt-150 lg-pt-100 pb-180 xl-pb-150 lg-pb-120', container }: Props = $props();
 </script>
 
 <section class="text-feature-two {addSectionClasses}">
-	<slot name="container">
+	{#if container}{@render container()}{:else}
 		<div class="container">
 			<div class="row align-items-center">
 				<div class="col-lg-5 order-lg-last">
@@ -102,5 +106,5 @@
 				</div>
 			</div>
 		</div>
-	</slot>
+	{/if}
 </section>

@@ -1,9 +1,14 @@
-<script>
+<script lang="ts">
   import { onMount } from "svelte";
-  export let settings = {};
-  export let classes = "";
+  interface Props {
+    settings?: any;
+    classes?: string;
+    children?: import('svelte').Snippet;
+  }
+
+  let { settings = {}, classes = "", children }: Props = $props();
   const isBrowser = typeof window !== "undefined";
-  let slider;
+  let slider = $state();
 
   onMount(async () => {
     if (isBrowser) {
@@ -25,5 +30,5 @@
 </script>
 
 <div bind:this={slider} class={`${classes}`}>
-  <slot />
+  {@render children?.()}
 </div>

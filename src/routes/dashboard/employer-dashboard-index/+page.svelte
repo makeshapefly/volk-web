@@ -11,8 +11,8 @@
 	import axios from "axios";
 
 	// Props
-	let isPreloading = true;
-	let userAndOrg = {}
+	let isPreloading = $state(true);
+	let userAndOrg = $state({})
 
 
 	onMount(async () => {

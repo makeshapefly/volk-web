@@ -28,7 +28,7 @@
 	});
 
 	// Props
-	let isPreloading = true;
+	let isPreloading = $state(true);
 </script>
 
 <div class="main-page-wrapper">

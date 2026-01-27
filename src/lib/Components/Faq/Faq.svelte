@@ -1,16 +1,22 @@
-<script>
+<script lang="ts">
 	import { useAnimation } from '$lib/js/animations.js';
-	export let addSectionClasses = 'position-relative mt-180 xl-mt-150 lg-mt-100 mb-150 lg-mb-100';
+	interface Props {
+		addSectionClasses?: string;
+		container?: import('svelte').Snippet;
+		title?: import('svelte').Snippet;
+	}
+
+	let { addSectionClasses = 'position-relative mt-180 xl-mt-150 lg-mt-100 mb-150 lg-mb-100', container, title }: Props = $props();
 </script>
 
 <section class="faq-section {addSectionClasses}">
-	<slot name="container">
+	{#if container}{@render container()}{:else}
 		<div class="container">
-			<slot name="title">
+			{#if title}{@render title()}{:else}
 				<div class="title-one text-center">
 					<h2 class="text-dark">Questions & Answers</h2>
 				</div>
-			</slot>
+			{/if}
 
 			<div class="bg-wrapper mt-60 lg-mt-40">
 				<div class="accordion accordion-style-two" id="accordionTwo">
@@ -164,5 +170,5 @@
 				</div>
 			</div>
 		</div>
-	</slot>
+	{/if}
 </section>

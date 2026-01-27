@@ -1,11 +1,15 @@
-<script>
+<script lang="ts">
 	import { useAnimation } from '$lib/js/animations.js';
-	export let addonClasses =
-		'bg-color position-relative pt-180 xl-pt-150 lg-pt-80 pb-140 xl-pb-120 lg-pb-60';
+	interface Props {
+		addonClasses?: string;
+		container?: import('svelte').Snippet;
+	}
+
+	let { addonClasses = 'bg-color position-relative pt-180 xl-pt-150 lg-pt-80 pb-140 xl-pb-120 lg-pb-60', container }: Props = $props();
 </script>
 
 <section class="category-section-one {addonClasses}">
-	<slot name="container">
+	{#if container}{@render container()}{:else}
 		<div class="container">
 			<div class="row justify-content-between align-items-center">
 				<div class="col-lg-6">
@@ -153,6 +157,6 @@
 			alt=""
 			class="lazy-img shapes shape_01"
 		/>
-	</slot>
+	{/if}
 </section>
 <!-- ./category-section-one -->

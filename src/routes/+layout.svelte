@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
 	import "$lib/fonts/gordita/stylesheet.css";
 	import "bootstrap/dist/css/bootstrap.min.css";
 	import "$lib/fonts/bootstrap-icons-1.10.2/font.css";
@@ -10,6 +10,11 @@
 	import { get } from "svelte/store";
 	import { goto } from "$app/navigation";
 	import { browser } from '$app/environment';
+	interface Props {
+		children?: import('svelte').Snippet;
+	}
+
+	let { children }: Props = $props();
 
 	onMount(async () => {
 		if (browser) {
@@ -51,4 +56,4 @@
 	});
 </script>
 
-<slot></slot>
+{@render children?.()}

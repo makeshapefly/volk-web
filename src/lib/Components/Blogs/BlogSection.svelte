@@ -1,6 +1,10 @@
-<script>
+<script lang="ts">
 	import { useAnimation } from '$lib/js/animations.js';
-	export let addSectionClasses = ' pt-100 lg-pt-80 pb-120 lg-pb-80';
+	interface Props {
+		addSectionClasses?: string;
+	}
+
+	let { addSectionClasses = ' pt-100 lg-pt-80 pb-120 lg-pb-80' }: Props = $props();
 </script>
 
 <section class="blog-section {addSectionClasses}">

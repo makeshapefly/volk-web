@@ -12,7 +12,7 @@
 	import { onMount } from 'svelte';
 
 	// Props
-	let isPreloading = true;
+	let isPreloading = $state(true);
 	onMount(() => {
 		niceSelect();
 	});
@@ -23,7 +23,8 @@
 	{#if !isPreloading}
 		<LazyImageLoader />
 		<Header>
-			<div slot="right-widget" class="right-widget ms-auto order-lg-3">
+			<!-- @migration-task: migrate this slot by hand, `right-widget` is an invalid identifier -->
+	<div slot="right-widget" class="right-widget ms-auto order-lg-3">
 				<ul class="d-flex align-items-center style-none">
 					<li class="d-none d-md-block">
 						<a href="/dashboard/employer-dashboard-submit-job" class="job-post-btn tran3s"
@@ -43,7 +44,8 @@
 			<!--/.right-widget-->
 		</Header>
 		<InnerBanner1>
-			<div slot="title-two" class="col-xl-6 m-auto text-center">
+			<!-- @migration-task: migrate this slot by hand, `title-two` is an invalid identifier -->
+	<div slot="title-two" class="col-xl-6 m-auto text-center">
 				<div class="title-two">
 					<h2 class="text-white">Job Listing</h2>
 				</div>

@@ -1,3 +1,4 @@
+<!-- @migration-task Error while migrating Svelte code: This migration would change the name of a slot (right-widget to right_widget) making the component unusable -->
 <script>
 	import { onMount } from 'svelte';
 	let isSticky = false;

@@ -1,3 +1,4 @@
+<!-- @migration-task Error while migrating Svelte code: This migration would change the name of a slot (btn-group to btn_group) making the component unusable -->
 <script>
 	export let addonClasses = 'pt-100 lg-pt-80 md-pt-50 pb-65 md-pb-50';
 </script>

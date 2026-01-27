@@ -1,11 +1,16 @@
-<script>
+<script lang="ts">
 	import { browser } from '$app/environment';
 	import { onMount } from 'svelte';
 	import SlickSlider from '../Slider/SlickSlider.svelte';
 
-	export let addSectionClasses = 'pt-85 pb-140 lg-pb-100';
+	interface Props {
+		addSectionClasses?: string;
+		title?: import('svelte').Snippet;
+	}
 
-	let settings;
+	let { addSectionClasses = 'pt-85 pb-140 lg-pb-100', title }: Props = $props();
+
+	let settings = $state();
 
 	onMount(async () => {
 		if (browser) {
@@ -50,11 +55,11 @@
 <section class="category-section-three {addSectionClasses}">
 	<div class="container">
 		<div class="position-relative">
-			<slot name="title">
+			{#if title}{@render title()}{:else}
 				<div class="title-two mb-60 lg-mb-40">
 					<h2 class="fw-600 color-blue">Trending Services</h2>
 				</div>
-			</slot>
+			{/if}
 			<SlickSlider {settings} classes="card-wrapper category-slider-one row">
 				<div class="item">
 					<div

@@ -1,6 +1,6 @@
 <script>
-	let minValue = 0;
-	let maxValue = 300;
+	let minValue = $state(0);
+	let maxValue = $state(300);
 	const priceGap = 10;
 	const minRange = 0;
 	const maxRange = 1000;
@@ -155,7 +155,7 @@
 														type="number"
 														class="input-min"
 														bind:value={minValue}
-														on:input={updateInput}
+														oninput={updateInput}
 														readonly
 													/>
 												</div>
@@ -165,7 +165,7 @@
 														type="number"
 														class="input-max"
 														bind:value={maxValue}
-														on:input={updateInput}
+														oninput={updateInput}
 														readonly
 													/>
 												</div>
@@ -186,7 +186,7 @@
 													max={maxRange}
 													bind:value={minValue}
 													step="10"
-													on:input={updateRange}
+													oninput={updateRange}
 												/>
 												<input
 													type="range"
@@ -195,7 +195,7 @@
 													max={maxRange}
 													bind:value={maxValue}
 													step="10"
-													on:input={updateRange}
+													oninput={updateRange}
 												/>
 											</div>
 										</div>

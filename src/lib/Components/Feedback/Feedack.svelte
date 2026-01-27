@@ -1,9 +1,9 @@
-<script>
+<script lang="ts">
 	import { browser } from '$app/environment';
 	import { onMount } from 'svelte';
 	import SlickSlider from '../Slider/SlickSlider.svelte';
 
-	let settings;
+	let settings = $state();
 
 	onMount(async () => {
 		if (browser) {
@@ -31,19 +31,24 @@
 			};
 		}
 	});
-	export let addSectionClasses = 'pt-180 xl-pt-150 lg-pt-100';
+	interface Props {
+		addSectionClasses?: string;
+		title?: import('svelte').Snippet;
+	}
+
+	let { addSectionClasses = 'pt-180 xl-pt-150 lg-pt-100', title }: Props = $props();
 </script>
 
 <section class="feedback-section-one {addSectionClasses}">
 	<div class="container position-relative">
 		<div class="row">
-			<slot name="title">
+			{#if title}{@render title()}{:else}
 				<div class="col-lg-5 col-md-6">
 					<div class="title-one mb-65 md-mb-50">
 						<h2 class="text-dark">Trusted by leading startups.</h2>
 					</div>
 				</div>
-			</slot>
+			{/if}
 		</div>
 
 		<SlickSlider {settings} classes="row feedback-slider-one">

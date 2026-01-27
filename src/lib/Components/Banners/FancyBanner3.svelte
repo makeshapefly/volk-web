@@ -1,9 +1,14 @@
-<script>
+<script lang="ts">
 	import { useAnimation } from '$lib/js/animations.js';
-	export let addSectionClasses = 'mt-75 lg-mt-50';
 	import '@fancyapps/ui/dist/fancybox/fancybox.css';
 	import { Fancybox } from '@fancyapps/ui?client';
 	import { onMount } from 'svelte';
+	interface Props {
+		addSectionClasses?: string;
+		container?: import('svelte').Snippet;
+	}
+
+	let { addSectionClasses = 'mt-75 lg-mt-50', container }: Props = $props();
 	onMount(() => {
 		Fancybox.bind('[data-fancybox]', {
 			arrows: true,
@@ -23,7 +28,7 @@
 </script>
 
 <section class="fancy-banner-three {addSectionClasses}">
-	<slot name="container">
+	{#if container}{@render container()}{:else}
 		<div class="container">
 			<div use:useAnimation class="bg-wrapper position-relative wow fadeInUp">
 				<div class="row">
@@ -100,6 +105,6 @@
 				</div>
 			</div>
 		</div>
-	</slot>
+	{/if}
 	<!-- /.bg-wrapper -->
 </section>

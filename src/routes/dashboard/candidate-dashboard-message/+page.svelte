@@ -9,7 +9,7 @@
 	import DeleteModel from '../../../lib/Components/Model/DeleteModel.svelte';
 
 	// Props
-	let isPreloading = true;
+	let isPreloading = $state(true);
 	onMount(() => {
 		niceSelect();
 	});

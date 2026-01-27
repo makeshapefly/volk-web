@@ -1,10 +1,15 @@
-<script>
-	export let addSectionClasses = 'pt-110 lg-pt-80 pb-160 xl-pb-150 lg-pb-80';
-	export let isGrid = true;
+<script lang="ts">
+	interface Props {
+		addSectionClasses?: string;
+		isGrid?: boolean;
+		container?: import('svelte').Snippet;
+	}
+
+	let { addSectionClasses = 'pt-110 lg-pt-80 pb-160 xl-pb-150 lg-pb-80', isGrid = $bindable(true), container }: Props = $props();
 	function toggleStyle(style) {
 		isGrid = style === 'grid';
 	}
-	let radius = 50;
+	let radius = $state(50);
 
 	function updateRadius(event) {
 		radius = event.target.value;
@@ -12,7 +17,7 @@
 </script>
 
 <section class="company-profiles {addSectionClasses}">
-	<slot name="container">
+	{#if container}{@render container()}{:else}
 		<div class="container">
 			<div class="row">
 				<div class="col-xl-3 col-lg-4">
@@ -106,7 +111,7 @@
 												type="range"
 												id="locationRange"
 												value={radius}
-												on:input={updateRadius}
+												oninput={updateRadius}
 											/>
 										</div>
 									</div>
@@ -219,12 +224,12 @@
 									</select>
 								</div>
 								<button
-									on:click={() => toggleStyle('list')}
+									onclick={() => toggleStyle('list')}
 									class={`style-changer-btn text-center rounded-circle tran3s ms-2 list-btn ${isGrid ? 'active' : ''}`}
 									title="Active List"><i class="bi bi-list"></i></button
 								>
 								<button
-									on:click={() => toggleStyle('grid')}
+									onclick={() => toggleStyle('grid')}
 									class={`style-changer-btn text-center rounded-circle tran3s ms-2 grid-btn ${!isGrid ? 'active' : ''}`}
 									title="Active Grid"><i class="bi bi-grid"></i></button
 								>
@@ -968,5 +973,5 @@
 				<!-- /.col- -->
 			</div>
 		</div>
-	</slot>
+	{/if}
 </section>

@@ -1,9 +1,14 @@
-<script>
-	export let addSectionClasses = 'pt-100 lg-pt-80 pb-130 lg-pb-80';
+<script lang="ts">
+	interface Props {
+		addSectionClasses?: string;
+		container?: import('svelte').Snippet;
+	}
+
+	let { addSectionClasses = 'pt-100 lg-pt-80 pb-130 lg-pb-80', container }: Props = $props();
 </script>
 
 <section class="job-details {addSectionClasses}">
-	<slot name="container">
+	{#if container}{@render container()}{:else}
 		<div class="container">
 			<div class="row">
 				<div class="col-xxl-9 col-xl-8">
@@ -185,5 +190,5 @@
 				</div>
 			</div>
 		</div>
-	</slot>
+	{/if}
 </section>

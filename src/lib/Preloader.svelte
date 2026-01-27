@@ -1,6 +1,10 @@
-<script>
+<script lang="ts">
   import { onMount } from "svelte";
-  export let isPreloading = true;
+	interface Props {
+		isPreloading?: boolean;
+	}
+
+	let { isPreloading = $bindable(true) }: Props = $props();
   onMount(() => {
     const timer = setTimeout(() => {
       isPreloading = false;

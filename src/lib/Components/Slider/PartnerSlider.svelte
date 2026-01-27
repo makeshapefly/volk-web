@@ -2,7 +2,7 @@
 	import { browser } from '$app/environment';
 	import { onMount } from 'svelte';
 	import SlickSlider from '../Slider/SlickSlider.svelte';
-	let settings;
+	let settings = $state();
 	onMount(async () => {
 		if (browser) {
 			const { default: Jq } = await import('jquery');

@@ -1,10 +1,15 @@
-<script>
+<script lang="ts">
 	import { useAnimation } from '$lib/js/animations.js';
-	export let addSectionClasses = 'position-relative mt-190 lg-mt-150';
+	interface Props {
+		addSectionClasses?: string;
+		container?: import('svelte').Snippet;
+	}
+
+	let { addSectionClasses = 'position-relative mt-190 lg-mt-150', container }: Props = $props();
 </script>
 
 <section class="category-section-five {addSectionClasses}">
-	<slot name="container">
+	{#if container}{@render container()}{:else}
 		<div class="container">
 			<div class="row justify-content-between align-items-center">
 				<div class="col-lg-8">
@@ -131,5 +136,5 @@
 				<a href="/job-grid-v2" class="btn-six">Explore all fields</a>
 			</div>
 		</div>
-	</slot>
+	{/if}
 </section>

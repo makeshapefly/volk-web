@@ -1,3 +1,4 @@
+<!-- @migration-task Error while migrating Svelte code: This migration would change the name of a slot (bottom-footer to bottom_footer) making the component unusable -->
 <script>
 	export let addFooterClasses = '';
 	export let addTitleClasses = '';

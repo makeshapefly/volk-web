@@ -1,20 +1,30 @@
-<script>
+<script lang="ts">
 	import { useAnimation } from '$lib/js/animations.js';
 
-	export let addSectionClasses = 'mt-180 xl-mt-150 lg-mt-100';
-	export let jobListingWrapperClasses = 'border-wrapper mt-80 lg-mt-40';
-	export let jobListClass = 'position-relative bottom-border';
+	interface Props {
+		addSectionClasses?: string;
+		jobListingWrapperClasses?: string;
+		jobListClass?: string;
+		title?: import('svelte').Snippet;
+	}
+
+	let {
+		addSectionClasses = 'mt-180 xl-mt-150 lg-mt-100',
+		jobListingWrapperClasses = 'border-wrapper mt-80 lg-mt-40',
+		jobListClass = 'position-relative bottom-border',
+		title
+	}: Props = $props();
 </script>
 
 <section class="job-listing-one {addSectionClasses}">
 	<div class="container">
 		<div class="row justify-content-between align-items-center">
 			<div class="col-lg-6">
-				<slot name="title">
+				{#if title}{@render title()}{:else}
 					<div class="title-one">
 						<h2 class="text-dark">New job listing</h2>
 					</div>
-				</slot>
+				{/if}
 			</div>
 			<div class="col-lg-5">
 				<div class="d-flex justify-content-lg-end">

@@ -5,7 +5,7 @@
 	import '@fancyapps/ui/dist/fancybox/fancybox.css';
 	import { Fancybox } from '@fancyapps/ui?client';
 
-	let settings;
+	let settings = $state();
 
 	onMount(async () => {
 		if (browser) {

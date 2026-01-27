@@ -1,6 +1,6 @@
 <script>
-	let minValue = 0;
-	let maxValue = 300;
+	let minValue = $state(0);
+	let maxValue = $state(300);
 
 	function updateMinValue(event) {
 		if (parseInt(event.target.value) > maxValue) {
@@ -17,7 +17,7 @@
 			maxValue = parseInt(event.target.value);
 		}
 	}
-	let rangeValue = 50;
+	let rangeValue = $state(50);
 
 	function handleRangeChange(event) {
 		rangeValue = event.target.value;
@@ -90,7 +90,7 @@
 											id="locationRange"
 											bind:value={rangeValue}
 											max="100"
-											on:input={handleRangeChange}
+											oninput={handleRangeChange}
 										/>
 									</div>
 								</div>
@@ -170,7 +170,7 @@
 													max="950"
 													step="10"
 													bind:value={minValue}
-													on:input={updateMinValue}
+													oninput={updateMinValue}
 												/>
 												<input
 													type="range"
@@ -179,7 +179,7 @@
 													max="1000"
 													step="10"
 													bind:value={maxValue}
-													on:input={updateMaxValue}
+													oninput={updateMaxValue}
 												/>
 											</div>
 										</div>

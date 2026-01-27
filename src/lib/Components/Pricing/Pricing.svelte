@@ -1,5 +1,10 @@
-<script>
-	export let addSectionClasses = 'pt-100 lg-pt-80 pb-120 lg-pb-80';
+<script lang="ts">
+	interface Props {
+		addSectionClasses?: string;
+		row?: import('svelte').Snippet;
+	}
+
+	let { addSectionClasses = 'pt-100 lg-pt-80 pb-120 lg-pb-80', row }: Props = $props();
 </script>
 
 <section class="pricing-section {addSectionClasses}">
@@ -7,7 +12,7 @@
 		<div class="title-one text-center mb-55 lg-mb-20">
 			<h2 class="text-dark fw-normal">Simple Plan for All</h2>
 		</div>
-		<slot name="row">
+		{#if row}{@render row()}{:else}
 			<div class="row">
 				<div class="col-xxl-10 m-auto">
 					<div class="row justify-content-center">
@@ -63,6 +68,6 @@
 					</div>
 				</div>
 			</div>
-		</slot>
+		{/if}
 	</div>
 </section>

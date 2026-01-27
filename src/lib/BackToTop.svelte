@@ -1,7 +1,7 @@
 <script>
 	import { onMount } from 'svelte';
 
-	let isVisible = false;
+	let isVisible = $state(false);
 
 	function scrollToTop() {
 		window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -20,7 +20,7 @@
 	});
 </script>
 
-<button class={`scroll-top ${isVisible ? 'visible' : ''}`}  on:click={scrollToTop}>
+<button class={`scroll-top ${isVisible ? 'visible' : ''}`}  onclick={scrollToTop}>
 	<i class="bi bi-arrow-up-short"></i>
 </button>
 

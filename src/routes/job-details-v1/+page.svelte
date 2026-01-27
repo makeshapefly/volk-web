@@ -11,7 +11,7 @@
 	import JobRelated from '../../lib/Components/JobSection/JobRelated.svelte';
 
 	// Props
-	let isPreloading = true;
+	let isPreloading = $state(true);
 </script>
 
 <div class="main-page-wrapper">
@@ -19,7 +19,8 @@
 	{#if !isPreloading}
 		<LazyImageLoader />
 		<Header>
-			<div slot="right-widget" class="right-widget ms-auto order-lg-3">
+			<!-- @migration-task: migrate this slot by hand, `right-widget` is an invalid identifier -->
+	<div slot="right-widget" class="right-widget ms-auto order-lg-3">
 				<ul class="d-flex align-items-center style-none">
 					<li class="d-none d-md-block">
 						<a href="/dashboard/employer-dashboard-submit-job" class="job-post-btn tran3s"
@@ -39,16 +40,18 @@
 			<!--/.right-widget-->
 		</Header>
 		<InnerBanner1>
-			<div slot="row" class="row">
-				<div class="col-xl-6 m-auto text-center">
-					<div class="title-two">
-						<h2 class="text-white">Job Details</h2>
+			{#snippet row()}
+						<div  class="row">
+					<div class="col-xl-6 m-auto text-center">
+						<div class="title-two">
+							<h2 class="text-white">Job Details</h2>
+						</div>
+						<p class="text-lg text-white mt-30 lg-mt-20">
+							Here will be your company job details & requirements
+						</p>
 					</div>
-					<p class="text-lg text-white mt-30 lg-mt-20">
-						Here will be your company job details & requirements
-					</p>
 				</div>
-			</div>
+					{/snippet}
 		</InnerBanner1>
         <JobDetails/>
         <JobRelated/>

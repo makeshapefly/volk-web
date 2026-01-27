@@ -1,11 +1,16 @@
-<script>
+<script lang="ts">
 	import { useAnimation } from '$lib/js/animations.js';
-	export let addSectionClasses ='position-relative pt-180 xl-pt-150 lg-pt-100 md-pt-80 pb-180 xl-pb-150';
+	interface Props {
+		addSectionClasses?: string;
+		row?: import('svelte').Snippet;
+	}
+
+	let { addSectionClasses = 'position-relative pt-180 xl-pt-150 lg-pt-100 md-pt-80 pb-180 xl-pb-150', row }: Props = $props();
 </script>
 
 <section class="text-feature-one {addSectionClasses}">
 	<div class="container">
-		<slot name="row">
+		{#if row}{@render row()}{:else}
 			<div class="row">
 				<div class="col-lg-5 order-lg-last">
 					<div use:useAnimation class="ps-xxl-4 wow fadeInRight">
@@ -84,6 +89,6 @@
 					</div>
 				</div>
 			</div>
-		</slot>
+		{/if}
 	</div>
 </section>

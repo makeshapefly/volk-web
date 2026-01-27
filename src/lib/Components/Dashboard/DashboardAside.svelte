@@ -1,5 +1,9 @@
-<script>
-	export let activeMenu = '';
+<script lang="ts">
+	interface Props {
+		activeMenu?: string;
+	}
+
+	let { activeMenu = '' }: Props = $props();
 </script>
 
 <!-- 

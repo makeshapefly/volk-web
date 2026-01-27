@@ -1,7 +1,15 @@
 <script lang="ts">
+  import { run, createBubbler, stopPropagation } from 'svelte/legacy';
+
+  const bubble = createBubbler();
     import Model1 from "./Model/Model1.svelte";
 
-  export let open: boolean = false;
+  interface Props {
+    open?: boolean;
+    children?: import('svelte').Snippet;
+  }
+
+  let { open = $bindable(false), children }: Props = $props();
 
   // Close modal when backdrop is clicked
   function close() {
@@ -14,11 +22,13 @@
   };
 
   // Listen for Escape key when modal is open
-  $: if (open) {
-    window.addEventListener("keydown", handleKey);
-  } else {
-    window.removeEventListener("keydown", handleKey);
-  }
+  run(() => {
+    if (open) {
+      window.addEventListener("keydown", handleKey);
+    } else {
+      window.removeEventListener("keydown", handleKey);
+    }
+  });
 </script>
 
 <style>
@@ -53,10 +63,10 @@
 </style>
 
 {#if open}
-  <div class="modal-backdrop" on:click={close}>
-    <div class="modal-content" on:click|stopPropagation>
-      <button class="close-btn" on:click={close}>&times;</button>
-      <slot />
+  <div class="modal-backdrop" onclick={close}>
+    <div class="modal-content" onclick={stopPropagation(bubble('click'))}>
+      <button class="close-btn" onclick={close}>&times;</button>
+      {@render children?.()}
     </div>
   </div>
 {/if}

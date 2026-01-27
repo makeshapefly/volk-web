@@ -1,3 +1,4 @@
+<!-- @migration-task Error while migrating Svelte code: This migration would change the name of a slot (accordion-box to accordion_box) making the component unusable -->
 <script>
 	export let addSectionClasses = 'pt-110 lg-pt-80 pb-160 xl-pb-150 lg-pb-80';
 	export let isGrid = true;

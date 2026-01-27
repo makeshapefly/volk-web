@@ -4,7 +4,7 @@
 	import { onMount } from 'svelte';
 	import SlickSlider from '../Slider/SlickSlider.svelte';
 
-	let settings;
+	let settings = $state();
 
 	onMount(async () => {
 		if (browser) {

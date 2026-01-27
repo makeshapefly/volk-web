@@ -11,11 +11,16 @@
 	import { onMount } from "svelte";
 	import HeroBanner3 from "$lib/Components/Banners/HeroBanner3.svelte";
 	import { page } from "$app/state";
-    import { goto } from "$app/navigation";
-	// Props
-	export let data;
+	import { goto } from "$app/navigation";
 
-	let isPreloading = true;
+	interface Props {
+		// Props
+		data: any;
+	}
+
+	let { data }: Props = $props();
+
+	let isPreloading = $state(true);
 
 	onMount(() => {
 		niceSelect();
@@ -33,6 +38,7 @@
 	{#if !isPreloading}
 		<LazyImageLoader />
 		<Header>
+			<!-- @migration-task: migrate this slot by hand, `right-widget` is an invalid identifier -->
 			<div slot="right-widget" class="right-widget ms-auto order-lg-3">
 				<ul class="d-flex align-items-center style-none">
 					<LoginButton />

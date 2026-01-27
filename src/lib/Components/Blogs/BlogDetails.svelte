@@ -1,7 +1,7 @@
 <script>
-	let name = '';
-	let email = '';
-	let comment = '';
+	let name = $state('');
+	let email = $state('');
+	let comment = $state('');
 
 	function handleClick(event) {
 		event.target.placeholder = ''; // Remove placeholder on click
@@ -160,8 +160,8 @@
 										type="text"
 										bind:value={name}
 										placeholder="Rashed Kabir"
-										on:click={handleClick}
-										on:blur={(event) => handleBlur(event, 'Rashed Kabir')}
+										onclick={handleClick}
+										onblur={(event) => handleBlur(event, 'Rashed Kabir')}
 									/>
 								</div>
 								<!-- /.input-wrapper -->
@@ -172,8 +172,8 @@
 										type="email"
 										bind:value={email}
 										placeholder="rshdkabir@gmail.com"
-										on:click={handleClick}
-										on:blur={(event) => handleBlur(event, 'rshdkabir@gmail.com')}
+										onclick={handleClick}
+										onblur={(event) => handleBlur(event, 'rshdkabir@gmail.com')}
 									/>
 								</div>
 								<!-- /.input-wrapper -->
@@ -182,8 +182,8 @@
 										id="comment"
 										bind:value={comment}
 										placeholder="Your Comment"
-										on:click={handleClick}
-										on:blur={(event) => handleBlur(event, 'Your Comment')}
+										onclick={handleClick}
+										onblur={(event) => handleBlur(event, 'Your Comment')}
 									></textarea>
 								</div>
 								<!-- /.input-wrapper -->

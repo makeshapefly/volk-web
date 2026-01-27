@@ -1,10 +1,15 @@
-<script>
+<script lang="ts">
 	import { useAnimation } from '$lib/js/animations.js';
-	export let addSectionClasses = 'position-relative pt-150 lg-pt-100 pb-140 lg-pb-80';
+	interface Props {
+		addSectionClasses?: string;
+		container?: import('svelte').Snippet;
+	}
+
+	let { addSectionClasses = 'position-relative pt-150 lg-pt-100 pb-140 lg-pb-80', container }: Props = $props();
 </script>
 
 <section class="category-section-two {addSectionClasses}">
-	<slot name="container">
+	{#if container}{@render container()}{:else}
 		<div class="container">
 			<div class="row justify-content-between">
 				<div class="col-md-6 col-sm-8">
@@ -213,5 +218,5 @@
 			alt=""
 			class="lazy-img shapes shape_01"
 		/>
-	</slot>
+	{/if}
 </section>

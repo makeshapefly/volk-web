@@ -12,11 +12,11 @@
 	import { onMount } from 'svelte';
 
 	// Props
-	let isGrid = true;
+	let isGrid = $state(true);
 	function toggleStyle(style) {
 		isGrid = style === 'grid';
 	}
-	let isPreloading = true;
+	let isPreloading = $state(true);
 	onMount(() => {
 		niceSelect();
 	});
@@ -27,7 +27,8 @@
 	{#if !isPreloading}
 		<LazyImageLoader />
 		<Header>
-			<div slot="right-widget" class="right-widget ms-auto order-lg-3">
+			<!-- @migration-task: migrate this slot by hand, `right-widget` is an invalid identifier -->
+	<div slot="right-widget" class="right-widget ms-auto order-lg-3">
 				<ul class="d-flex align-items-center style-none">
 					<li class="d-none d-md-block">
 						<a href="/dashboard/employer-dashboard-submit-job" class="job-post-btn tran3s"
@@ -48,19 +49,21 @@
 		</Header>
 		<InnerBanner1 />
 		<CandidatesProfile>
-			<div slot="changer-btn">
+			<!-- @migration-task: migrate this slot by hand, `changer-btn` is an invalid identifier -->
+	<div slot="changer-btn">
 				<button
-					on:click={() => toggleStyle('list')}
+					onclick={() => toggleStyle('list')}
 					class={`style-changer-btn text-center rounded-circle tran3s ms-2 list-btn ${isGrid ? 'active' : ''}`}
 					title="Active List"><i class="bi bi-list"></i></button
 				>
 				<button
-					on:click={() => toggleStyle('grid')}
+					onclick={() => toggleStyle('grid')}
 					class={`style-changer-btn text-center rounded-circle tran3s ms-2 grid-btn ${!isGrid ? 'active' : ''}`}
 					title="Active Grid"><i class="bi bi-grid"></i></button
 				>
 			</div>
-			<div slot="accordion-box">
+			<!-- @migration-task: migrate this slot by hand, `accordion-box` is an invalid identifier -->
+	<div slot="accordion-box">
 				<div class={`accordion-box grid-style ${isGrid ? 'show' : ''}`}>
 					<div class="row">
 						<div class="col-xxl-4 col-sm-6 d-flex">

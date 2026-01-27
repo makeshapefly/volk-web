@@ -1,9 +1,14 @@
-<script>
-	export let addonClasses = 'position-relative pt-225 lg-pt-150 md-pt-100';
+<script lang="ts">
+	interface Props {
+		addonClasses?: string;
+		container?: import('svelte').Snippet;
+	}
+
+	let { addonClasses = 'position-relative pt-225 lg-pt-150 md-pt-100', container }: Props = $props();
 </script>
 
 <section class="text-feature-three {addonClasses}">
-	<slot name="container">
+	{#if container}{@render container()}{:else}
 		<div class="container">
 			<div class="row align-items-center">
 				<div class="col-lg-5 order-lg-last ms-auto">
@@ -96,5 +101,5 @@
 				</div>
 			</div>
 		</div>
-	</slot>
+	{/if}
 </section>

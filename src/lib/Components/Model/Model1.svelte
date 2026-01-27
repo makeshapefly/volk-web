@@ -1,6 +1,10 @@
 <script lang="ts">
-	export let name: string
-	export let email: string
+	interface Props {
+		name: string;
+		email: string;
+	}
+
+	let { name, email }: Props = $props();
 </script>
 
 <!-- Modal -->
